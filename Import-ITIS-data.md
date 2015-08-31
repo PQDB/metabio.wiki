@@ -10,3 +10,7 @@ DELETE FROM itis_names USING itis_names inames WHERE itis_names.tsn=inames.tsn A
 <pre><code postgresql>
 DELETE FROM itis_names USING itis_names inames WHERE itis_names.tsn=inames.tsn AND itis_names.french_name<inames.french_name
 </code></pre>
+
+<pre><code postgresql>
+DELETE FROM itis_names USING (SELECT tsn, string_agg(english_name,',') as english_name FROM itis_names GROUP BY tsn) inames WHERE itis_names.tsn=inames.tsn AND itis_names.english_name<inames.english_name
+</code></pre>
